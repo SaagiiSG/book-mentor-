@@ -2,125 +2,314 @@
 <html lang="mn">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Амьдралын аудит</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,600&family=Onest:wght@400;500;600&display=swap">
 <style>
+/* Layout: one report page. The wheel and the verdict open it, then priorities, the five areas, the 30-day plan, books. */
 :root{
-  --bg:#f7f5f0; --card:#ffffff; --ink:#1d1b18; --muted:#6b665d; --line:#e4dfd5;
-  --accent:#b4532a; --good:#2f7d5b; --mid:#b7862b; --low:#b4442a;
-  --bus:#b4532a; --prod:#2f6f9f; --mind:#7a4fa3; --psy:#2f7d5b; --rel:#a8476b;
+  --bg:#f3f4f1; --surface:#fbfbfa; --ink:#15181d; --muted:#5b6067; --faint:#8a8f95; --line:#dfe2dc;
+  --accent:#2c5e4a; --on-accent:#ffffff; --warn:#b4442a;
+  /* department colors: validated as a wheel (every neighbour pair) for colour-blind separation, both themes */
+  --bus:#2a78d6; --prod:#eda100; --mind:#4a3aa7; --psy:#1baf7a; --rel:#eb6834;
+  --display:"Literata",Georgia,"Times New Roman",serif;
+  --body:"Onest",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#151412; --card:#1f1d1a; --ink:#f1ede5; --muted:#a39d92; --line:#33302b;
-    --accent:#e07a4c; --good:#5fbf8f; --mid:#e0b85a; --low:#e87a5d;
-    --bus:#e07a4c; --prod:#6aa8d6; --mind:#b18ad8; --psy:#5fbf8f; --rel:#e07fa3;
+    --bg:#121416; --surface:#1a1c1f; --ink:#eceee9; --muted:#a2a7ad; --faint:#7d838a; --line:#2c2f33;
+    --accent:#7fb89f; --on-accent:#0f1a15; --warn:#e87a5d;
+    --bus:#3987e5; --prod:#c98500; --mind:#9085e9; --psy:#199e70; --rel:#d95926;
+    color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#151412; --card:#1f1d1a; --ink:#f1ede5; --muted:#a39d92; --line:#33302b;
-  --accent:#e07a4c; --good:#5fbf8f; --mid:#e0b85a; --low:#e87a5d;
-  --bus:#e07a4c; --prod:#6aa8d6; --mind:#b18ad8; --psy:#5fbf8f; --rel:#e07fa3;
+  --bg:#121416; --surface:#1a1c1f; --ink:#eceee9; --muted:#a2a7ad; --faint:#7d838a; --line:#2c2f33;
+  --accent:#7fb89f; --on-accent:#0f1a15; --warn:#e87a5d;
+  --bus:#3987e5; --prod:#c98500; --mind:#9085e9; --psy:#199e70; --rel:#d95926;
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
-.wrap{max-width:960px;margin:0 auto;padding:28px 16px 48px}
-header h1{font-size:28px;line-height:1.2;margin:0 0 6px}
-header p{margin:0;color:var(--muted)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px}
-.card h2{font-size:18px;margin:0 0 12px}
-.insight{font-size:18px;border-left:4px solid var(--accent);padding-left:14px;margin:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.dept{border:1px solid var(--line);border-radius:12px;padding:16px}
-.dept .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.dept .name{font-weight:650}
-.dept .score{font-size:26px;font-weight:700}
-.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0 10px}
-.bar>span{display:block;height:100%;border-radius:6px}
-.dept .label{font-size:13px;color:var(--muted);margin-top:8px}
-.dept p{margin:2px 0 0}
-.prio{counter-reset:p;list-style:none;padding:0;margin:0}
-.prio li{counter-increment:p;position:relative;padding:12px 0 12px 44px;border-top:1px solid var(--line)}
-.prio li:first-child{border-top:none}
-.prio li::before{content:counter(p);position:absolute;left:0;top:12px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
-.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:6px;white-space:nowrap}
-.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.week{border:1px solid var(--line);border-radius:12px;padding:14px}
-.week h3{margin:0 0 8px;font-size:15px}
-.week ul{margin:0;padding-left:18px}
-.week li{margin:6px 0}
-.books li,.qs li{margin:8px 0}
-.muted{color:var(--muted);font-size:13px}
-pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;margin:0}
-button{font:inherit;font-size:14px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;margin-top:10px}
-.safety{border-color:var(--low)}
-footer{margin-top:22px;color:var(--muted);font-size:13px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:36px 16px 64px;display:grid;gap:48px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,5vw,40px)}
+h2{font-size:22px}
+h3{font-size:16px;font-family:var(--body)}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.num{font-variant-numeric:tabular-nums}
+section{display:grid;gap:20px;min-width:0}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
+
+/* header */
+header{display:grid;gap:8px}
+.kicker{font-size:14px;color:var(--muted)}
+.meta{display:flex;gap:16px;flex-wrap:wrap;align-items:baseline;color:var(--muted);font-size:14px}
+.meta b{font-family:var(--display);font-size:22px;color:var(--ink);font-weight:600}
+
+/* hero: wheel + verdict */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.wheel svg{width:100%;height:auto;display:block;overflow:visible}
+.wheel .ring{fill:none;stroke:var(--line);stroke-width:1}
+.wheel .spoke{stroke:var(--line);stroke-width:1}
+.wheel .wedge{stroke:var(--bg);stroke-width:2;stroke-linejoin:round}
+.wheel .selfarc{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:3 3}
+.wheel .wl{font-size:15px;fill:var(--muted)}
+.wheel .wl .ws{font-family:var(--display);font-size:19px;font-weight:600;fill:var(--ink)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font-size:13px;color:var(--muted);margin-top:6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend .sw{width:14px;height:10px;border-radius:2px;background:linear-gradient(90deg,var(--bus),var(--prod),var(--mind),var(--psy),var(--rel))}
+.legend .dash{width:18px;border-top:1.6px dashed var(--ink)}
+.verdict{display:grid;gap:20px}
+.verdict .lead{font-family:var(--display);font-size:clamp(18px,2.4vw,21px);line-height:1.5;font-weight:500}
+.metric{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:14px 16px;display:grid;gap:4px}
+.metric .lbl{font-size:13px;color:var(--muted)}
+
+/* safety */
+.safety{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--warn);border-radius:8px;padding:14px 16px;background:var(--surface)}
+.safety .ic{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--warn);color:var(--warn);display:grid;place-items:center;font-weight:600;font-size:14px}
+
+/* department chip */
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--c,var(--accent));flex:none}
+
+/* priorities chain */
+.chain{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:start}
+.chain .step{display:grid;gap:8px;min-width:0}
+.chain .n{width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:600;font-family:var(--display)}
+.chain .t{font-weight:600;font-size:17px}
+.chain .arrow{color:var(--faint);font-size:20px;padding-top:4px}
+
+/* five areas */
+.areas{display:grid}
+.area{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 28px;padding:18px 0;border-top:1px solid var(--line)}
+.area:first-child{border-top:none;padding-top:0}
+.area .name{display:flex;align-items:center;gap:8px;font-weight:600}
+.area .pair{font-size:14px;color:var(--muted)}
+.area .pair b{font-family:var(--display);font-size:20px;color:var(--ink)}
+.track{position:relative;height:28px;margin:4px 0}
+.track .base{position:absolute;left:0;right:0;top:13px;height:2px;background:var(--line);border-radius:1px}
+.track .tick{position:absolute;top:9px;width:1px;height:10px;background:var(--line)}
+.track .seg{position:absolute;top:12px;height:4px;border-radius:2px;background:var(--c);opacity:.35}
+.track .m{position:absolute;top:6px;width:16px;height:16px;margin-left:-8px;border-radius:50%}
+.track .self{border:1.6px dashed var(--ink);background:var(--bg)}
+.track .board{background:var(--c);box-shadow:0 0 0 2px var(--bg)}
+.track .ends{position:absolute;top:22px;left:0;right:0;display:flex;justify-content:space-between;font-size:11px;color:var(--faint)}
+.adjust{font-size:14px;color:var(--muted);margin-top:6px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 20px;margin:10px 0 0}
+.facts div{min-width:0}
+.facts dt{font-size:13px;color:var(--muted)}
+.facts dd{margin:2px 0 0}
+
+/* 30-day plan: one full-width card per week, stacked */
+.progress{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.bar{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden;min-width:120px}
+.bar span{display:block;height:100%;width:0;background:var(--accent);border-radius:4px;transition:width .3s ease}
+.weeks{display:grid;gap:12px}
+.week{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:18px 20px;display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px 28px;min-width:0}
+.week .wk{display:grid;gap:2px;align-content:start}
+.week .wk span{font-size:13px;color:var(--muted)}
+.week ul{list-style:none;margin:0;padding:0;display:grid}
+.week li{border-top:1px solid var(--line);padding:10px 0}
+.week li:first-child{border-top:none;padding-top:0}
+.week li:last-child{padding-bottom:0}
+.week label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;cursor:pointer;align-items:baseline}
+.week input{margin:4px 0 0;width:16px;height:16px;accent-color:var(--accent);align-self:start}
+.week input:checked + .txt{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--faint)}
+
+/* books as catalog cards */
+.books{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{position:relative;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:16px 16px 28px;display:grid;gap:8px;border-top:3px solid var(--c,var(--accent));min-width:0}
+.card .call{font-family:var(--mono);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.card .bt{font-family:var(--display);font-size:18px;font-weight:600;line-height:1.3}
+.card::after{content:"";position:absolute;left:50%;bottom:9px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+
+/* next questions + profile */
+.qs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.qs li{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:8px;padding:10px 12px 10px 16px;background:var(--surface)}
+.qs li span{min-width:0}
+button{font:inherit;font-size:13px;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;flex:none}
+button:hover{border-color:var(--faint)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font:13px/1.6 var(--mono);margin:0}
+.prof{display:grid;gap:10px;justify-items:start}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;display:grid;gap:4px}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;gap:24px}
+  .chain{grid-template-columns:1fr}
+  .chain .arrow{transform:rotate(90deg);justify-self:start;margin-left:8px;padding:0}
+  .area{grid-template-columns:1fr}
+  .week{grid-template-columns:1fr}
+  .week label{grid-template-columns:auto minmax(0,1fr)}
+  .week label .chip{grid-column:2}
+}
+@media (prefers-reduced-motion:reduce){.bar span{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
-<script>
-/* Book Board: the skill replaces this DATA object with the audit results (in Mongolian). */
-const DATA = {
-  name: "Таны нэр",
-  date: "2026-11-28",
-  summary: "Нэг хоёр өгүүлбэрээр гол дүгнэлт.",
-  safety_note: "",
-  departments: [
-    {key:"bus",  name:"Бизнес",        score:6, constraint:"Гол саад нэг мөрөөр", evidence:"Хариултаас авсан нотолгоо", tool:"Value Equation (B01 $100M Offers)"},
-    {key:"prod", name:"Бүтээмж",       score:5, constraint:"", evidence:"", tool:""},
-    {key:"mind", name:"Сэтгэлгээ",     score:7, constraint:"", evidence:"", tool:""},
-    {key:"psy",  name:"Сэтгэл зүй",    score:4, constraint:"", evidence:"", tool:""},
-    {key:"rel",  name:"Харилцаа",      score:6, constraint:"", evidence:"", tool:""}
-  ],
-  priorities: [
-    {title:"Эхний тэргүүлэх зорилт", why:"Яагаад хамгийн түрүүнд", dept:"Сэтгэл зүй"},
-    {title:"Хоёр дахь", why:"", dept:"Бизнес"},
-    {title:"Гурав дахь", why:"", dept:"Харилцаа"}
-  ],
-  plan: [
-    {week:"1-р долоо хоног", actions:[{text:"Тодорхой үйлдэл", dept:"Сэтгэл зүй"}]},
-    {week:"2-р долоо хоног", actions:[]},
-    {week:"3-р долоо хоног", actions:[]},
-    {week:"4-р долоо хоног", actions:[]}
-  ],
-  books: [
-    {title:"Atomic Habits", id:"P03", why:"Яагаад энэ ном"}
-  ],
-  next_questions: ["Зөвлөлөөс дараа нь асуух асуулт"],
-  metric: "Анхаарах нэг үзүүлэлт",
-  profile: "Дараагийн чатад хуулж оруулах профайл (богино)."
-};
 
-const COLORS={bus:"var(--bus)",prod:"var(--prod)",mind:"var(--mind)",psy:"var(--psy)",rel:"var(--rel)"};
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const level=s=>s>=8?"var(--good)":s>=5?"var(--mid)":"var(--low)";
-function render(d){
-  const avg=(d.departments.reduce((a,x)=>a+(+x.score||0),0)/Math.max(1,d.departments.length)).toFixed(1);
-  let h=`<header><h1>Амьдралын аудит${d.name?": "+esc(d.name):""}</h1><p>${esc(d.date)} · Дундаж оноо ${avg} / 10 · Book Board</p></header>`;
-  if(d.safety_note) h+=`<section class="card safety"><h2>Анхааруулга</h2><p>${esc(d.safety_note)}</p></section>`;
-  h+=`<section class="card"><h2>Гол дүгнэлт</h2><p class="insight">${esc(d.summary)}</p></section>`;
-  h+=`<section class="card"><h2>Таван чиглэл</h2><div class="grid">`+d.departments.map(x=>`
-    <div class="dept" style="border-top:4px solid ${COLORS[x.key]||"var(--accent)"}">
-      <div class="top"><span class="name">${esc(x.name)}</span><span class="score" style="color:${level(+x.score)}">${esc(x.score)}<span class="muted">/10</span></span></div>
-      <div class="bar"><span style="width:${Math.max(0,Math.min(10,+x.score))*10}%;background:${COLORS[x.key]||"var(--accent)"}"></span></div>
-      ${x.constraint?`<div class="label">Гол саад</div><p>${esc(x.constraint)}</p>`:""}
-      ${x.evidence?`<div class="label">Нотолгоо</div><p>${esc(x.evidence)}</p>`:""}
-      ${x.tool?`<div class="label">Хэрэглэх арга</div><p>${esc(x.tool)}</p>`:""}
-    </div>`).join("")+`</div></section>`;
-  h+=`<section class="card"><h2>Тэргүүлэх 3 зорилт</h2><ol class="prio">`+d.priorities.map(p=>`<li><strong>${esc(p.title)}</strong><span class="tag">${esc(p.dept)}</span><div class="muted">${esc(p.why)}</div></li>`).join("")+`</ol></section>`;
-  h+=`<section class="card"><h2>30 хоногийн төлөвлөгөө</h2><div class="weeks">`+d.plan.map(w=>`<div class="week"><h3>${esc(w.week)}</h3><ul>`+(w.actions||[]).map(a=>`<li>${esc(a.text)} <span class="tag">${esc(a.dept)}</span></li>`).join("")+`</ul></div>`).join("")+`</div>`+(d.metric?`<p class="muted" style="margin-top:12px">Анхаарах үзүүлэлт: ${esc(d.metric)}</p>`:"")+`</section>`;
-  h+=`<section class="card"><h2>Эхлэх 3 ном</h2><ul class="books">`+d.books.map(b=>`<li><strong>${esc(b.title)}</strong> <span class="tag">${esc(b.id)}</span><div class="muted">${esc(b.why)}</div></li>`).join("")+`</ul></section>`;
-  h+=`<section class="card"><h2>Зөвлөлөөс дараа нь асуух</h2><ul class="qs">`+d.next_questions.map(q=>`<li>${esc(q)}</li>`).join("")+`</ul></section>`;
-  h+=`<section class="card"><h2>Профайл</h2><p class="muted">Дараагийн чатад энийг хуулж оруулбал танилцах шатыг алгасна.</p><pre id="prof">${esc(d.profile)}</pre><button id="copy">Хуулах</button></section>`;
-  h+=`<footer>Энэ нь номнуудын санаанд тулгуурласан зөвлөгөө бөгөөд эмчилгээ, оношилгоо биш. Яаралтай тусламж: 103 · Сэтгэцийн эрүүл мэндийн зөвлөгөө: 1800-2000</footer>`;
-  document.getElementById("app").innerHTML=h;
-  const b=document.getElementById("copy");
-  const fail=()=>{b.textContent="Гараар хуулна уу";};
-  // writeText rejects (not throws) when a sandboxed frame blocks the clipboard, so wait for it.
-  b.onclick=()=>{try{navigator.clipboard.writeText(d.profile).then(()=>{b.textContent="Хуулсан";},fail);}catch(e){fail();}};
+<!-- Book Board: the skill replaces this JSON with the audit results (in Mongolian). Keep it valid JSON. -->
+<script type="application/json" id="audit-data">
+{
+ "name": "Жишээ",
+ "date": "2026-11-28",
+ "summary": "Энэ бол жишээ. Зөвлөл таны хариултаар энэ хэсгийг бөглөнө: гол дүгнэлт хоёр гурван өгүүлбэрээр.",
+ "safety_note": "",
+ "metric": "Долоо хоног бүрийн борлуулалтын яриа болон хаалтын хувь.",
+ "departments": [
+  {"key": "bus", "name": "Бизнес", "self": 7, "score": 6, "adjust": "Хаалтын хувь хэмжигдээгүй тул 1 оноо хасав.", "constraint": "Борлуулалт хаах (close).", "evidence": "Хариултаас авсан нотолгоо.", "tool": "Gap Analysis (B07 Gap Selling)"},
+  {"key": "prod", "name": "Бүтээмж", "self": 6, "score": 6, "adjust": "", "constraint": "Олон ажилд хуваагдах.", "evidence": "", "tool": "Focusing Question (P06 The ONE Thing)"},
+  {"key": "mind", "name": "Сэтгэлгээ", "self": 8, "score": 8, "adjust": "", "constraint": "", "evidence": "", "tool": ""},
+  {"key": "psy", "name": "Сэтгэл зүй", "self": 5, "score": 5, "adjust": "", "constraint": "Нойр дутуу.", "evidence": "", "tool": "Sleep Opportunity Floor (H05 Why We Sleep)"},
+  {"key": "rel", "name": "Харилцаа", "self": 6, "score": 6, "adjust": "", "constraint": "", "evidence": "", "tool": ""}
+ ],
+ "priorities": [
+  {"title": "Эхний тэргүүлэх зорилт", "why": "Яагаад хамгийн түрүүнд.", "dept": "Бүтээмж"},
+  {"title": "Хоёр дахь", "why": "", "dept": "Бизнес"},
+  {"title": "Гурав дахь", "why": "", "dept": "Сэтгэл зүй"}
+ ],
+ "plan": [
+  {"week": "1-р долоо хоног", "actions": [{"text": "Тодорхой үйлдэл", "dept": "Бүтээмж"}]},
+  {"week": "2-р долоо хоног", "actions": [{"text": "Тодорхой үйлдэл", "dept": "Бизнес"}]},
+  {"week": "3-р долоо хоног", "actions": []},
+  {"week": "4-р долоо хоног", "actions": []}
+ ],
+ "books": [
+  {"title": "The ONE Thing", "id": "P06", "why": "Яагаад энэ ном", "dept": "Бүтээмж"}
+ ],
+ "next_questions": ["Зөвлөлөөс дараа нь асуух асуулт"],
+ "profile": "Дараагийн чатад хуулж оруулах богино профайл."
 }
-render(DATA);
+</script>
+<script>
+const D = JSON.parse(document.getElementById("audit-data").textContent);
+const KEYS = ["bus","prod","mind","psy","rel"];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const clamp = v => Math.max(0, Math.min(10, +v || 0));
+const has = v => v !== undefined && v !== null && v !== "";
+const keyOf = name => (D.departments.find(d => d.name === name || d.key === name) || {}).key;
+const col = key => KEYS.includes(key) ? `var(--${key})` : "var(--accent)";
+const chip = name => `<span class="chip"><span class="dot" style="--c:${col(keyOf(name))}"></span>${esc(name)}</span>`;
+
+function wheel(ds){
+  const R = 112, n = ds.length, step = 2 * Math.PI / n, start = -Math.PI / 2 - step / 2;
+  const pt = (r, a) => [+(r * Math.cos(a)).toFixed(2), +(r * Math.sin(a)).toFixed(2)];
+  let s = "";
+  for (let v = 2; v <= 10; v += 2) s += `<circle r="${R * v / 10}" class="ring"/>`;
+  for (let i = 0; i < n; i++) { const [x, y] = pt(R, start + i * step); s += `<line x1="0" y1="0" x2="${x}" y2="${y}" class="spoke"/>`; }
+  ds.forEach((d, i) => {
+    const a0 = start + i * step, a1 = a0 + step, r = R * clamp(d.score) / 10;
+    const [x0, y0] = pt(r, a0), [x1, y1] = pt(r, a1);
+    if (r > 0) s += `<path class="wedge" fill="${col(d.key)}" d="M0 0L${x0} ${y0}A${r} ${r} 0 0 1 ${x1} ${y1}Z"><title>${esc(d.name)}: зөвлөл ${esc(d.score)}/10</title></path>`;
+    if (has(d.self)) {
+      const rs = R * clamp(d.self) / 10, [sx0, sy0] = pt(rs, a0 + .05), [sx1, sy1] = pt(rs, a1 - .05);
+      s += `<path class="selfarc" d="M${sx0} ${sy0}A${rs} ${rs} 0 0 1 ${sx1} ${sy1}"><title>${esc(d.name)}: та ${esc(d.self)}/10</title></path>`;
+    }
+    const am = a0 + step / 2, [lx, ly] = pt(R + 20, am), c = Math.cos(am);
+    const anchor = Math.abs(c) < .25 ? "middle" : c > 0 ? "start" : "end";
+    s += `<text class="wl" x="${lx}" y="${ly}" text-anchor="${anchor}" dominant-baseline="middle">${esc(d.name)} <tspan class="ws">${esc(d.score)}</tspan></text>`;
+  });
+  const label = ds.map(d => `${d.name} ${d.score}`).join(", ");
+  return `<svg viewBox="-240 -150 480 285" role="img" aria-label="${esc("Амьдралын хүрд: " + label)}">${s}</svg>`;
+}
+
+function track(d){
+  const x = v => (clamp(v) - 1) / 9 * 100, b = x(d.score);
+  let t = ""; for (let i = 0; i < 10; i++) t += `<span class="tick" style="left:${i / 9 * 100}%"></span>`;
+  let seg = "", self = "";
+  if (has(d.self)) {
+    const s = x(d.self);
+    seg = `<span class="seg" style="left:${Math.min(s, b)}%;width:${Math.abs(s - b)}%"></span>`;
+    self = `<span class="m self" style="left:${s}%" title="Таны оноо: ${esc(d.self)}"></span>`;
+  }
+  return `<div class="track" style="--c:${col(d.key)}"><span class="base"></span>${t}${seg}${self}<span class="m board" style="left:${b}%" title="Зөвлөлийн оноо: ${esc(d.score)}"></span><span class="ends"><span>1</span><span>10</span></span></div>`;
+}
+
+let STORE = "bb-audit:" + D.date + ":" + D.name;
+let done = {};
+try { done = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) {}
+
+function render(){
+  const ds = D.departments;
+  const avg = (ds.reduce((a, d) => a + clamp(d.score), 0) / Math.max(1, ds.length)).toFixed(1);
+  let h = `<header><div class="kicker">Book Board · Амьдралын аудит</div><h1>${esc(D.name)}</h1>
+    <div class="meta"><span>${esc(D.date)}</span><span>Дундаж оноо <b class="num">${avg}</b> / 10</span></div></header>`;
+  if (D.safety_note) h += `<div class="safety" role="alert"><span class="ic">!</span><div><b>Анхааруулга</b><p>${esc(D.safety_note)}</p></div></div>`;
+
+  h += `<div class="hero"><figure class="wheel" style="margin:0">${wheel(ds)}
+      <figcaption class="legend"><span><i class="sw"></i>Зөвлөлийн оноо</span><span><i class="dash"></i>Таны өөрийн оноо</span></figcaption></figure>
+    <div class="verdict"><div><h2 style="margin-bottom:10px">Гол дүгнэлт</h2><p class="lead">${esc(D.summary)}</p></div>
+      ${D.metric ? `<div class="metric"><span class="lbl">Анхаарах үзүүлэлт</span><span>${esc(D.metric)}</span></div>` : ""}</div></div>`;
+
+  h += `<section><div class="sec-head"><h2>Тэргүүлэх 3 зорилт</h2><span class="small muted">Дарааллаар нь</span></div><ol class="chain">` +
+    D.priorities.map((p, i) => (i ? `<li class="arrow" aria-hidden="true">→</li>` : "") +
+      `<li class="step"><span class="n">${i + 1}</span><span class="t">${esc(p.title)}</span>${chip(p.dept)}${p.why ? `<p class="small muted">${esc(p.why)}</p>` : ""}</li>`).join("") + `</ol></section>`;
+
+  h += `<section><div class="sec-head"><h2>Таван чиглэл</h2><span class="small muted">Таны оноо → зөвлөлийн оноо</span></div><div class="areas">` +
+    ds.map(d => `<div class="area"><div><div class="name"><span class="dot" style="--c:${col(d.key)}"></span>${esc(d.name)}</div>
+        <div class="pair num">${has(d.self) && +d.self !== +d.score ? `Та ${esc(d.self)} → ` : ""}<b>${esc(d.score)}</b> / 10</div></div>
+      <div>${track(d)}${d.adjust ? `<p class="adjust">${esc(d.adjust)}</p>` : ""}
+        <dl class="facts">${[["Гол саад", d.constraint], ["Нотолгоо", d.evidence], ["Хэрэглэх арга", d.tool]].filter(f => f[1]).map(f => `<div><dt>${f[0]}</dt><dd>${esc(f[1])}</dd></div>`).join("")}</dl></div></div>`).join("") + `</div></section>`;
+
+  const total = D.plan.reduce((a, w) => a + (w.actions || []).length, 0);
+  h += `<section><div class="sec-head"><h2>30 хоногийн төлөвлөгөө</h2></div>
+    <div class="progress"><div class="bar"><span id="bar"></span></div><span class="num" id="count"></span></div><div class="weeks">` +
+    D.plan.map((w, wi) => `<div class="week"><div class="wk"><h3>${esc(w.week)}</h3><span class="num" data-week="${wi}"></span></div><ul>` + (w.actions || []).map((a, ai) => {
+      const id = `a${wi}-${ai}`;
+      return `<li><label for="${id}"><input type="checkbox" id="${id}" data-id="${id}"${done[id] ? " checked" : ""}><span class="txt">${esc(a.text)}</span>${chip(a.dept)}</label></li>`;
+    }).join("") + `</ul></div>`).join("") + `</div></section>`;
+
+  h += `<section><div class="sec-head"><h2>Эхлэх 3 ном</h2><span class="small muted">Номын дугаар нь хариултуудад иш татахад хэрэглэгдэнэ</span></div><div class="books">` +
+    D.books.map(b => `<div class="card" style="--c:${col(keyOf(b.dept))}"><div class="call"><span>${esc(b.id)}</span>${b.dept ? `<span>${esc(b.dept)}</span>` : ""}</div><div class="bt">${esc(b.title)}</div><p class="small muted">${esc(b.why)}</p></div>`).join("") + `</div></section>`;
+
+  h += `<section><div class="sec-head"><h2>Зөвлөлөөс дараа нь асуух</h2><span class="small muted">Хуулаад чатад буулгаарай</span></div><ul class="qs">` +
+    D.next_questions.map((q, i) => `<li><span>${esc(q)}</span><button type="button" data-copy="q${i}">Хуулах</button></li>`).join("") + `</ul></section>`;
+
+  h += `<section><div class="sec-head"><h2>Профайл</h2></div><div class="prof"><p class="small muted">Дараагийн чатад үүнийг хуулж оруулбал танилцах шатыг алгасна.</p>
+    <pre id="prof">${esc(D.profile)}</pre><button type="button" data-copy="prof">Профайл хуулах</button></div></section>`;
+
+  h += `<footer><p>Энэ нь номнуудын санаанд тулгуурласан зөвлөгөө бөгөөд эмчилгээ, оношилгоо биш.</p>
+    <p>Яаралтай тусламж: 103 · Сэтгэцийн эрүүл мэндийн зөвлөгөө: 1800-2000 · Хүүхдийн тусламж: 108 · Монголоос гадна: 988 (АНУ, Канад), 116 123 (Их Британи, Ирланд), findahelpline.com</p></footer>`;
+
+  document.getElementById("app").innerHTML = h;
+  progress();
+}
+
+function progress(){
+  const boxes = [...document.querySelectorAll(".week input")], n = boxes.filter(b => b.checked).length;
+  document.getElementById("bar").style.width = (boxes.length ? n / boxes.length * 100 : 0) + "%";
+  document.getElementById("count").textContent = `${n} / ${boxes.length} хийсэн`;
+  document.querySelectorAll("[data-week]").forEach(el => {
+    const bs = [...el.closest(".week").querySelectorAll("input")];
+    el.textContent = `${bs.filter(b => b.checked).length} / ${bs.length} хийсэн`;
+  });
+}
+
+document.addEventListener("change", e => {
+  const id = e.target.dataset && e.target.dataset.id; if (!id) return;
+  done[id] = e.target.checked; progress();
+  try { localStorage.setItem(STORE, JSON.stringify(done)); } catch (err) {}
+});
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button[data-copy]"); if (!b) return;
+  const k = b.dataset.copy, text = k === "prof" ? D.profile : D.next_questions[+k.slice(1)];
+  const label = b.textContent;
+  const reset = () => setTimeout(() => { b.textContent = label; }, 1600);
+  // writeText rejects (not throws) when a sandboxed frame blocks the clipboard; then select the text for a manual copy.
+  const fail = () => { const el = k === "prof" ? document.getElementById("prof") : b.previousElementSibling, r = document.createRange();
+    r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Гараар хуулна уу"; reset(); };
+  try { navigator.clipboard.writeText(text).then(() => { b.textContent = "Хуулсан"; reset(); }, fail); } catch (err) { fail(); }
+});
+
+render();
 </script>
 </body>
 </html>

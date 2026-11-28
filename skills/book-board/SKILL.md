@@ -1,6 +1,6 @@
 ---
 name: book-board
-description: Монгол хэлээр ажилладаг зөвлөх зөвлөл. Advisory board built from about 100 books in five departments with their own brains - Business (offers, leads, sales, marketing, money models, scaling; built on Alex Hormozi's $100M series), Productivity, Mindset, Psychology and Mental Health, Relationships and Leadership. Answers in Mongolian by default. On first use it gathers the user's context in the background, runs a short life audit if it knows too little, and builds a life audit dashboard artifact. A router sends each question to the right department, or runs several and synthesizes one answer. Use for any business, sales, marketing, pricing, leads, strategy, team, hiring, networking, conflict, focus, habits, motivation, confidence, stress, burnout or wellbeing question, or when the user says "/book-board", "зөвлөл", "аудит", "ask the board".
+description: Монгол хэлээр ажилладаг зөвлөх зөвлөл. Advisory board built from about 100 books in five departments with their own brains - Business (offers, leads, sales, marketing, money models, scaling; built on Alex Hormozi's $100M series), Productivity, Mindset, Psychology and Mental Health, Relationships and Leadership. Answers in Mongolian by default. It introduces itself on first use, gathers the user's context in the background, runs an 18-question life audit, and builds a life audit dashboard with a wheel of life. A router sends each question to the right department, or runs several and synthesizes one answer. Use for any business, sales, marketing, pricing, leads, strategy, team, hiring, networking, conflict, focus, habits, motivation, confidence, stress, burnout or wellbeing question, or when the user says "/book-board", "зөвлөл", "аудит", "ask the board".
 ---
 
 # Book Board (Зөвлөл)
@@ -12,7 +12,7 @@ Skill folder: `${CLAUDE_SKILL_DIR}`. If that did not expand to a real path, the 
 | File | Use |
 |---|---|
 | `language.md` | Mongolian rules, department names, labels, Mongolian safety numbers. Read on every call. |
-| `onboarding.md` | Background context, life audit questions, analysis, artifact. |
+| `onboarding.md` | Introduction, background context, life audit questions, analysis, artifact. |
 | `router.md` | Safety check, department scoring, modes. |
 | `assets/life-audit.html` | The life audit dashboard template. |
 | `BOOKS.md` | Book list with ids. |
@@ -27,7 +27,8 @@ Read `language.md`. Answer in Mongolian unless the user writes in another langua
 At the first use in a conversation, follow `onboarding.md`:
 
 - **Phase 1, always:** gather context in the background (this conversation, attached files, memory and past chats when available, project knowledge; in Claude Code a saved profile and CLAUDE.md). One short line to the user, no long narration.
-- **No question yet, or the user asked to start or audit (`--audit`, "аудит", "эхлэх"):** run the full flow: confirm what you know or run the 3-round life audit, analyse with all five departments, and build the life audit artifact.
+- **No question yet ("/book-board", "сайн уу"):** introduce the board first (Phase 0), then start the audit below.
+- **The user asked to start or audit (`--audit`, "аудит", "эхлэх"):** run the full flow: the 3-round, 18-question life audit (memory and files only pre-fill it; a saved Book Board profile lets you ask only what changed), analyse with all five departments, and build the life audit artifact.
 - **The user came with a specific question:** do not force the audit. Use whatever context Phase 1 found, answer the question (Steps 2 to 4), and offer the audit in one line at the end.
 - After onboarding, keep the profile and use it in every later answer in the conversation.
 
