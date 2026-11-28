@@ -106,6 +106,7 @@ Every answer starts with a routing line, for example:
 
 ## Changelog
 
+- 2.1.1: SKILL.md passes the skill validator (dropped `argument-hint`, which the official validator rejects); the life audit "copy profile" button no longer says copied when the clipboard is blocked.
 - 2.1: Mongolian by default; onboarding with background context gathering and a 12-question life audit; life audit dashboard artifact; council runs inside one answer in regular chat; Mongolian crisis numbers (103, 1800-2000, 108).
 - 2.0: five departments. Sales, Marketing and Growth merged into one Business department built on Hormozi's $100M Offers, Leads and Money Models (spine: Offer, Leads, Close, Money Model, Scale). New Mindset, Psychology and Mental Health, and Relationships and Leadership departments with 30 new books, grounded in 36 new author talks. Router safety check for mental health.
 - 1.1: swapped 17 books for popular classics; grounded 84 books in verbatim author quotes from talks.

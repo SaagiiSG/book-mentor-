@@ -116,7 +116,9 @@ function render(d){
   h+=`<footer>Энэ нь номнуудын санаанд тулгуурласан зөвлөгөө бөгөөд эмчилгээ, оношилгоо биш. Яаралтай тусламж: 103 · Сэтгэцийн эрүүл мэндийн зөвлөгөө: 1800-2000</footer>`;
   document.getElementById("app").innerHTML=h;
   const b=document.getElementById("copy");
-  b.onclick=()=>{try{navigator.clipboard.writeText(d.profile);b.textContent="Хуулсан";}catch(e){b.textContent="Гараар хуулна уу";}};
+  const fail=()=>{b.textContent="Гараар хуулна уу";};
+  // writeText rejects (not throws) when a sandboxed frame blocks the clipboard, so wait for it.
+  b.onclick=()=>{try{navigator.clipboard.writeText(d.profile).then(()=>{b.textContent="Хуулсан";},fail);}catch(e){fail();}};
 }
 render(DATA);
 </script>

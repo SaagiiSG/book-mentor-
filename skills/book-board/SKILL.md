@@ -1,7 +1,6 @@
 ---
 name: book-board
 description: Монгол хэлээр ажилладаг зөвлөх зөвлөл. Advisory board built from about 100 books in five departments with their own brains - Business (offers, leads, sales, marketing, money models, scaling; built on Alex Hormozi's $100M series), Productivity, Mindset, Psychology and Mental Health, Relationships and Leadership. Answers in Mongolian by default. On first use it gathers the user's context in the background, runs a short life audit if it knows too little, and builds a life audit dashboard artifact. A router sends each question to the right department, or runs several and synthesizes one answer. Use for any business, sales, marketing, pricing, leads, strategy, team, hiring, networking, conflict, focus, habits, motivation, confidence, stress, burnout or wellbeing question, or when the user says "/book-board", "зөвлөл", "аудит", "ask the board".
-argument-hint: "[асуулт] [--dept business|productivity|mindset|psychology|relationships] [--depts a,b] [--all] [--solo] [--audit] [--en]"
 ---
 
 # Book Board (Зөвлөл)

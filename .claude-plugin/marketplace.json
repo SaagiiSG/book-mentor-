@@ -7,8 +7,8 @@
     {
       "name": "book-board",
       "source": "./",
-      "description": "Business advisory board from 100 books with a department router and parallel subagent council."
+      "description": "Advisory board from 103 books in five departments (Business, Productivity, Mindset, Psychology, Relationships), Mongolian by default, with a life audit and a parallel subagent council."
     }
   ],
-  "description": "Book Board: a 100-book business advisory skill for Claude Code."
+  "description": "Book Board: a 103-book advisory board skill for Claude Code, Mongolian by default."
 }
